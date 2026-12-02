@@ -34,7 +34,6 @@
     <div class="po-vis">
       <div class="po-glow"></div>
       <div class="po-spin on" id="po-spin"><div class="po-leds" id="po-leds"><img src="img/maleta-apagada.png" alt="Topcase TUNDRA con la firma lumínica encendida"></div></div>
-      <img class="po-open" id="po-open" src="img/maleta-luces.jpg" alt="Maleta TUNDRA con luces encendidas" loading="lazy">
       <span class="po-tag" id="po-tag">Firma lumínica</span>
     </div>
     <div class="t">
@@ -357,11 +356,9 @@
     html+='<span class="led led-int on" style="top:38.8%"></span>';
     box.insertAdjacentHTML('beforeend',html);
   })();
-  function cycle(m){
-    document.getElementById('po-spin').classList.toggle('on',m==='spin');
-    document.getElementById('po-open').classList.toggle('on',m==='open');
-    document.getElementById('po-tag').textContent=m==='spin'?'Firma lumínica':'Luces ON';
-    swap=setTimeout(function(){cycle(m==='spin'?'open':'spin')},m==='spin'?4000:3000);
+  function cycle(){
+    document.getElementById('po-spin').classList.add('on');
+    document.getElementById('po-tag').textContent='Firma lumínica';
   }
   function open(){if(shown||done())return;shown=true;po.classList.add('show');cycle('spin')}
   function close(){po.classList.remove('show');clearTimeout(swap);ls('ct-seen','1',true)}
