@@ -56,9 +56,11 @@ export default {
               }),
               signal: AbortSignal.timeout(12000),
             });
-            const j = await r.json().catch(() => ({}));
-            if (r.ok && String(j.success) === "true") await env.DB.prepare("UPDATE forms SET mail_ok=1 WHERE id=?").bind(id).run();
-          } catch (e) { /* queda guardado en la base */ }
+            const tx = await r.text();
+            let j = {}; try { j = JSON.parse(tx); } catch (e) {}
+            const good = r.ok && String(j.success) === "true";
+            await env.DB.prepare("UPDATE forms SET mail_ok=?, mail_info=? WHERE id=?").bind(good ? 1 : 0, (r.status + " " + tx).slice(0, 300), id).run();
+          } catch (e) { try { await env.DB.prepare("UPDATE forms SET mail_info=? WHERE id=?").bind("error: " + String(e).slice(0, 200), id).run(); } catch (x) {} }
         })());
         return J({ ok: true });
       } catch (e) { return J({ ok: false }, 500); }
