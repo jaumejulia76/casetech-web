@@ -226,3 +226,7 @@ footer a:hover{color:var(--fg)}
 @media(max-width:900px){.news .feat .vid{min-height:250px}.news .feat .vid img{object-position:52% 40%}}
 @media(prefers-reduced-motion:reduce){.pobox{animation:fadeInPo .4s ease both!important}@keyframes fadeInPo{from{opacity:0}to{opacity:1}}}
 .pobox .eyebrow{letter-spacing:.2em}
+
+.rg{font-size:11.5px;line-height:1.45;color:var(--mut);margin:0}
+.pobox form{position:relative}
+#cf{position:relative}

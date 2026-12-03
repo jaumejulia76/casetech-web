@@ -46,6 +46,9 @@
         <input name="email" required type="email" placeholder="Email" autocomplete="email">
         <input name="telefono" type="tel" placeholder="Teléfono (opcional)" autocomplete="tel">
         <label class="chk"><input type="checkbox" name="rgpd" required> <span>Acepto el tratamiento de mis datos según la <a href="politica-de-privacidad/" style="text-decoration:underline">política de privacidad</a>.</span></label>
+        <label class="chk"><input type="checkbox" name="marketing"> <span>Quiero recibir novedades y comunicaciones comerciales de Casetech sobre TUNDRA (opcional).</span></label>
+        <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+        <p class="rg">Responsable: Casetech Dynamics S.L. · Finalidad: atender tu solicitud y, si lo marcas, enviarte novedades · Derechos: info@casetech.es · <a href="politica-de-privacidad/" style="text-decoration:underline">Más información</a>.</p>
         <button class="btn btn-p" type="submit">Reservar mi TUNDRA</button>
         <div class="ok" id="po-ok"></div>
       </form>
@@ -226,6 +229,9 @@
     <select name="unidades" id="cf-un" aria-label="Unidades previstas" hidden><option value="">Unidades previstas (aprox.)</option><option>1 – 5</option><option>6 – 20</option><option>21 – 100</option><option>Más de 100</option></select>
     <textarea name="mensaje" rows="4" placeholder="¿Cómo podemos ayudarte?"></textarea>
     <label class="chk"><input type="checkbox" name="rgpd" required> <span>Acepto el tratamiento de mis datos según la <a href="politica-de-privacidad/" style="text-decoration:underline">política de privacidad</a>. *</span></label>
+    <label class="chk"><input type="checkbox" name="marketing"> <span>Quiero recibir novedades y comunicaciones comerciales de Casetech sobre TUNDRA (opcional).</span></label>
+    <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+    <p class="rg">Responsable: Casetech Dynamics S.L. · Finalidad: atender tu solicitud y, si lo marcas, enviarte novedades · Derechos: info@casetech.es · <a href="politica-de-privacidad/" style="text-decoration:underline">Más información</a>.</p>
     <button class="btn btn-p" type="submit">Enviar consulta</button>
     <div class="ok" id="cf-ok"></div>
   </form>
@@ -317,24 +323,32 @@
     t.onerror=function(){};t.src='img/maleta-apagada.png';
   })();
 
-  /* formularios */
+  /* formularios: se guardan en nuestro servidor (/api/form) y desde allí se avisa a info@ */
   function handle(form,ok,subject){
+    var isBanner=form.id==='po-f';
     form.addEventListener('submit',function(e){
       e.preventDefault();
       var d={};new FormData(form).forEach(function(v,k){d[k]=v});
-      var box=document.getElementById(ok);box.style.display='block';
+      var box=document.getElementById(ok),btn=form.querySelector('button[type=submit]');box.style.display='block';
       if(!d.nombre||!d.email||!/^\S+@\S+\.\S+$/.test(d.email)||!form.rgpd.checked){box.textContent='Revisa nombre, correo y acepta la política de privacidad.';return}
-      d.origen=subject;d.pagina=location.href;d._subject=subject+' – '+d.nombre;d._template='table';d._captcha='false';
-      if(FORM_ENDPOINT){
-        fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-          .then(function(r){if(!r.ok)throw 0;box.textContent='¡Gracias! Hemos recibido tus datos.';form.reset();ls('ct-done','1')})
-          .catch(function(){var body=Object.keys(d).filter(function(k){return k[0]!=='_'}).map(function(k){return k+': '+d[k]}).join('\n');box.innerHTML='No se ha podido enviar automáticamente. Se abrirá tu correo; si no, escríbenos a <b>'+MAIL+'</b>.';location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject+' – '+d.nombre)+'&body='+encodeURIComponent(body)});
-      }else{
-        var body=Object.keys(d).map(function(k){return k+': '+d[k]}).join('\n');
-        box.innerHTML='Para completar el envío se abrirá tu correo. Si no se abre, escríbenos a <b>'+MAIL+'</b>.';
-        location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject+' – '+d.nombre)+'&body='+encodeURIComponent(body);
-        ls('ct-done','1');
-      }
+      d.marketing=form.marketing&&form.marketing.checked?1:0;d.origen=subject;d.pagina=location.href;
+      box.textContent='Enviando…';if(btn)btn.disabled=true;
+      var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},15000);
+      fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:ac?ac.signal:undefined})
+        .then(function(r){if(!r.ok)throw 0;return r.json()})
+        .then(function(j){if(!j||!j.ok)throw 0;
+          clearTimeout(tm);ls('ct-done','1');form.reset();
+          [].forEach.call(form.children,function(c){if(c!==box)c.style.display='none'});
+          box.textContent='¡Gracias por darnos tu contacto! Nos pondremos en contacto contigo en breve.';
+          box.style.fontSize='17px';box.style.textAlign='center';
+          try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}
+          if(isBanner)setTimeout(function(){var x=document.getElementById('po-x');if(x)x.click()},7000);
+        })
+        .catch(function(){clearTimeout(tm);if(btn)btn.disabled=false;
+          var body=Object.keys(d).filter(function(k){return k!=='web'&&k!=='pagina'}).map(function(k){return k+': '+d[k]}).join('\n');
+          box.innerHTML='No se ha podido enviar ahora mismo. Inténtalo de nuevo en un momento o escríbenos a <b>'+MAIL+'</b>.';
+          box.insertAdjacentHTML('beforeend','<br><a href="mailto:'+MAIL+'?subject='+encodeURIComponent(subject+' – '+d.nombre)+'&body='+encodeURIComponent(body)+'" style="text-decoration:underline">Abrir mi correo con los datos ya escritos</a>');
+        });
     });
   }
   (function(){var p=document.querySelector('#cf [name=perfil]'),u=document.getElementById('cf-un');
