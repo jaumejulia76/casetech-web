@@ -3,5 +3,6 @@
 .assetsignore
 wrangler.jsonc
 MIGRACION.md
+src
 *.zip
 node_modules

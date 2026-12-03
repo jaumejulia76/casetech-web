@@ -1,8 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "casetech-web",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "casetech-web-stats", "database_id": "16308ae0-b90e-45d8-a9ab-dd2661dc8f54" }
+  ]
 }
