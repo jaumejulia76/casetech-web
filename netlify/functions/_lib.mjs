@@ -1,8 +1,8 @@
 import { CFG } from "./_config.mjs";
 export const clean = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f]/g, "").slice(0, n) : null);
-const SVC = () => process.env.SUPABASE_SERVICE_KEY || "";
+const SVC = () => { const k = (process.env.SUPABASE_SERVICE_KEY || "").trim(); return k.length >= 30 ? k : ""; }; // ignora claves mal copiadas
 const KEY = () => SVC() || CFG.anon;
-const base = () => (process.env.SUPABASE_URL || CFG.url).replace(/\/$/, "");
+const base = () => { const u = (process.env.SUPABASE_URL || "").trim(); return (u.startsWith("https://") ? u : CFG.url).replace(/\/$/, ""); };
 const hdr = () => ({
   apikey: KEY(),
   Authorization: "Bearer " + KEY(),
