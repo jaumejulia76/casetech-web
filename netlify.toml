@@ -1,0 +1,25 @@
+# CASETECH · publicación en Netlify (plan gratuito). La web son archivos estáticos;
+# /api/form y /api/e son funciones (netlify/functions) que guardan en Supabase.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# No publicar código del servidor ni archivos internos
+[[redirects]]
+  from = "/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404.html"
+  status = 404
+  force = true
