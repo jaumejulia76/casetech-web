@@ -3,11 +3,12 @@ export const clean = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001
 const SVC = () => { const k = (process.env.SUPABASE_SERVICE_KEY || "").trim(); return k.length >= 30 ? k : ""; }; // ignora claves mal copiadas
 const KEY = () => SVC() || CFG.anon;
 const base = () => { const u = (process.env.SUPABASE_URL || "").trim(); return (u.startsWith("https://") ? u : CFG.url).replace(/\/$/, ""); };
-const hdr = () => ({
-  apikey: KEY(),
-  Authorization: "Bearer " + KEY(),
-  "Content-Type": "application/json",
-});
+const hdr = () => {
+  const k = KEY();
+  const h = { apikey: k, "Content-Type": "application/json" };
+  if (!k.startsWith("sb_")) h.Authorization = "Bearer " + k; // las claves nuevas sb_* van solo en apikey
+  return h;
+};
 export async function insert(table, row) {
   const r = await fetch(base() + "/rest/v1/" + table, {
     method: "POST", headers: { ...hdr(), Prefer: SVC() ? "return=representation" : "return=minimal" }, body: JSON.stringify(row),

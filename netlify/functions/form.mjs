@@ -41,6 +41,8 @@ export default async (req, context) => {
       clave_tipo: k.startsWith("eyJ") ? "jwt (service_role o anon)" : k.startsWith("sb_secret_") ? "sb_secret" : k.startsWith("sb_publishable_") ? "PUBLISHABLE (incorrecta)" : "desconocida" };
     try { const r = await fetch(u.trim().replace(/\/$/, "") + "/rest/v1/forms?select=id&limit=1", { headers: { apikey: k.trim(), Authorization: "Bearer " + k.trim() }, signal: AbortSignal.timeout(8000) });
       o.supabase_estado = r.status; o.supabase_msg = r.ok ? "ok" : (await r.text()).slice(0, 160); } catch (e) { o.supabase_error = String(e).slice(0, 160); }
+    try { await insert("ev", { ts: Date.now(), sid: "selftest", type: "view", detail: "diag", device: "escritorio" }); o.prueba_insercion = "ok"; }
+    catch (e) { o.prueba_insercion = String(e).slice(0, 300); }
     return J(o);
   }
   if (req.method !== "POST") return J({ ok: false }, 405);
