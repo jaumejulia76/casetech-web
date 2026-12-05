@@ -34,6 +34,15 @@ async function avisar(f) {
 }
 
 export default async (req, context) => {
+  if (req.method === "GET" && new URL(req.url).searchParams.has("diag")) { // TEMPORAL: diagnóstico sin datos ni claves
+    const u = process.env.SUPABASE_URL || "", k = process.env.SUPABASE_SERVICE_KEY || "";
+    const o = { url_definida: !!u, url_empieza_https: u.startsWith("https://"), url_acaba_supabase_co: /\.supabase\.co\/?$/.test(u),
+      url_con_espacios: u !== u.trim(), clave_definida: !!k, clave_longitud: k.length, clave_con_espacios: k !== k.trim(),
+      clave_tipo: k.startsWith("eyJ") ? "jwt (service_role o anon)" : k.startsWith("sb_secret_") ? "sb_secret" : k.startsWith("sb_publishable_") ? "PUBLISHABLE (incorrecta)" : "desconocida" };
+    try { const r = await fetch(u.trim().replace(/\/$/, "") + "/rest/v1/forms?select=id&limit=1", { headers: { apikey: k.trim(), Authorization: "Bearer " + k.trim() }, signal: AbortSignal.timeout(8000) });
+      o.supabase_estado = r.status; o.supabase_msg = r.ok ? "ok" : (await r.text()).slice(0, 160); } catch (e) { o.supabase_error = String(e).slice(0, 160); }
+    return J(o);
+  }
   if (req.method !== "POST") return J({ ok: false }, 405);
   try {
     const b = await req.json();
