@@ -24,3 +24,6 @@ Motivo: el bloqueo de LaLiga a las IP de Cloudflare impide abrir casetech.es en 
 - Pendiente: comprobar el acceso en un partido, añadir el dominio en Netlify y cambiar el DNS (con OK de Jaume). Cloudflare sigue sirviendo casetech.es hasta entonces.
 - Marcha atrás: restaurar los dominios del Worker `casetech-web` en Cloudflare.
 - Las rutinas de informes leen ahora de Supabase en lugar de D1 (pendiente de adaptar cuando haya acceso de lectura).
+
+## 2026-12-06 · D1 sigue siendo la base de las rutinas
+Las funciones de Netlify escriben en D1 (API REST de Cloudflare, variable `CF_API_TOKEN`) para que los informes, Marisa y el resto de rutinas de la Oficina Virtual sigan leyendo la misma base. Supabase queda como copia y como respaldo si D1 falla. Sin `CF_API_TOKEN` todo se guarda solo en Supabase.

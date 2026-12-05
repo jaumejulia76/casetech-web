@@ -27,3 +27,18 @@ export const geo = (context) => {
   const g = (context && context.geo) || {};
   return { country: g.country && g.country.code, region: g.subdivision && g.subdivision.name, city: g.city };
 };
+
+// D1 de Cloudflare por API REST (servidor a servidor: no le afecta el bloqueo de LaLiga).
+// Es la base que leen las rutinas de la Oficina Virtual. Requiere CF_API_TOKEN en Netlify.
+const CF_ACC = "bac191056df3a0b1c7c1d7b1362e65e9", CF_DB = "16308ae0-b90e-45d8-a9ab-dd2661dc8f54";
+export async function d1(sql, params = []) {
+  const t = (process.env.CF_API_TOKEN || "").trim();
+  if (t.length < 20) throw new Error("sin CF_API_TOKEN");
+  const r = await fetch("https://api.cloudflare.com/client/v4/accounts/" + CF_ACC + "/d1/database/" + CF_DB + "/query", {
+    method: "POST", headers: { Authorization: "Bearer " + t, "Content-Type": "application/json" },
+    body: JSON.stringify({ sql, params }), signal: AbortSignal.timeout(9000),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.success) throw new Error("d1 " + r.status + " " + JSON.stringify(j.errors || []).slice(0, 160));
+  return j.result[0];
+}

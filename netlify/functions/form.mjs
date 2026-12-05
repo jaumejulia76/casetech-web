@@ -1,5 +1,5 @@
 // CASETECH · formularios: se guardan en la base de datos y se avisa a info@casetech.es
-import { clean, insert, patch, geo } from "./_lib.mjs";
+import { clean, insert, patch, d1, geo } from "./_lib.mjs";
 export const config = { path: "/api/form" };
 const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
@@ -43,9 +43,22 @@ export default async (req, context) => {
     const f = { origen: clean(b.origen, 60), nombre, email, telefono: clean(b.telefono, 40), empresa: clean(b.empresa, 120),
       perfil: clean(b.perfil, 60), unidades: clean(b.unidades, 30), mensaje: clean(b.mensaje, 2000), marketing: b.marketing ? 1 : 0, pagina: clean(b.pagina, 200) };
     const g = geo(context);
-    const row = await insert("forms", { ts: Date.now(), ...f, country: clean(g.country, 4), city: clean(g.city, 60), mail_ok: 0 });
-    try { const m = await avisar(f); await patch("forms", row.id, { mail_ok: m.ok ? 1 : 0, mail_info: m.info }); }
-    catch (e) { try { await patch("forms", row.id, { mail_info: "error: " + String(e).slice(0, 200) }); } catch (x) {} }
+    const reg = { ts: Date.now(), ...f, country: clean(g.country, 4), city: clean(g.city, 60), mail_ok: 0 };
+    let id = null, donde = "d1";
+    try {
+      const r = await d1("INSERT INTO forms (ts,origen,nombre,email,telefono,empresa,perfil,unidades,mensaje,marketing,pagina,country,city,mail_ok) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,0)",
+        [reg.ts, f.origen, f.nombre, f.email, f.telefono, f.empresa, f.perfil, f.unidades, f.mensaje, f.marketing, f.pagina, reg.country, reg.city]);
+      id = r.meta && r.meta.last_row_id;
+      try { await insert("forms", reg); } catch (e) {} // copia de seguridad en Supabase
+    } catch (e) {
+      donde = "supabase"; // D1 no disponible: el contacto no se pierde
+      const row = await insert("forms", reg); id = row && row.id;
+    }
+    try {
+      const m = await avisar(f);
+      if (donde === "d1") await d1("UPDATE forms SET mail_ok=?, mail_info=? WHERE id=?", [m.ok ? 1 : 0, m.info, id]);
+      else await patch("forms", id, { mail_ok: m.ok ? 1 : 0, mail_info: m.info });
+    } catch (e) { /* el dato ya está guardado */ }
     return J({ ok: true });
   } catch (e) { return J({ ok: false }, 500); }
 };
