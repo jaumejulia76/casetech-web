@@ -16,3 +16,11 @@ Dato que lo justifica: 48 visitas en 2 días de medición (<100/semana, sin conc
 2. **Sitemap**: lastmod de la portada a 2026-12-05.
 
 Pendiente: no se pudo verificar en vivo desde esta sesión (el proxy de salida bloquea casetech.es). Revisar manualmente que https://www.casetech.es/ responde.
+
+## 2026-12-06 · Migración de Cloudflare a Netlify + Supabase (gratuito)
+Motivo: el bloqueo de LaLiga a las IP de Cloudflare impide abrir casetech.es en España durante los partidos (0 visitas el 5/12). Dato: el medidor registró 48 visitas en 2 días y 0 el sábado 5/12.
+- Funciones `/api/form` y `/api/e` en `netlify/functions` (guardan en Supabase; geolocalización de Netlify); `netlify.toml`; esquema en `supabase/`.
+- Formulario y medidor probados OK en casetech-web-dkqg.netlify.app (6/12).
+- Pendiente: comprobar el acceso en un partido, añadir el dominio en Netlify y cambiar el DNS (con OK de Jaume). Cloudflare sigue sirviendo casetech.es hasta entonces.
+- Marcha atrás: restaurar los dominios del Worker `casetech-web` en Cloudflare.
+- Las rutinas de informes leen ahora de Supabase en lugar de D1 (pendiente de adaptar cuando haya acceso de lectura).
