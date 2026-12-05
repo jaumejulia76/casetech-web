@@ -23,3 +23,6 @@ Objetivo: que casetech.es abra siempre en España (el bloqueo de LaLiga afecta a
 ## Qué cambia respecto a Cloudflare
 - Geolocalización (país y ciudad) desde Netlify en lugar de Cloudflare.
 - El código antiguo (`src/index.js`, `wrangler.jsonc`) se conserva hasta completar el cambio.
+
+## Nota (6 dic)
+Las variables `SUPABASE_URL` (con `https://` y `.supabase.co`) y `SUPABASE_SERVICE_KEY` (clave secreta completa) deben estar bien escritas; el diagnóstico temporal `/api/form?diag=1` lo comprueba sin mostrar claves.
