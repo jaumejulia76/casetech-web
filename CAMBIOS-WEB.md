@@ -27,3 +27,8 @@ Motivo: el bloqueo de LaLiga a las IP de Cloudflare impide abrir casetech.es en 
 
 ## 2026-12-06 · D1 sigue siendo la base de las rutinas
 Las funciones de Netlify escriben en D1 (API REST de Cloudflare, variable `CF_API_TOKEN`) para que los informes, Marisa y el resto de rutinas de la Oficina Virtual sigan leyendo la misma base. Supabase queda como copia y como respaldo si D1 falla. Sin `CF_API_TOKEN` todo se guarda solo en Supabase.
+
+## 2026-12-06 · SEO máximo (un solo despliegue)
+- Nuevas páginas indexables: /bau-aluminio-moto/, /tundra-work/, /preguntas-frecuentes/ (FAQPage JSON-LD, BreadcrumbList, canonical y hreflang es/es-419).
+- Enlaces internos en el pie de index; sameAs (Instagram, LinkedIn) en Organization; sitemap actualizado; llms.txt añadido.
+- No se tocan páginas legales, /api/*, src ni wrangler.
