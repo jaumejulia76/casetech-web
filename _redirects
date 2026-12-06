@@ -1,0 +1,3 @@
+# Errata de slug: «bau» → «baúl» (auditoría 06/12/2026). Válido en Netlify y en Cloudflare (static assets).
+/bau-aluminio-moto/  /baul-aluminio-moto/  301
+/bau-aluminio-moto   /baul-aluminio-moto/  301

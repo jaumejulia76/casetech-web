@@ -32,3 +32,12 @@ Las funciones de Netlify escriben en D1 (API REST de Cloudflare, variable `CF_AP
 - Nuevas páginas indexables: /bau-aluminio-moto/, /tundra-work/, /preguntas-frecuentes/ (FAQPage JSON-LD, BreadcrumbList, canonical y hreflang es/es-419).
 - Enlaces internos en el pie de index; sameAs (Instagram, LinkedIn) en Organization; sitemap actualizado; llms.txt añadido.
 - No se tocan páginas legales, /api/*, src ni wrangler.
+
+## 2026-12-06 · Mejoras de la auditoría competitiva (7,6/10 → objetivo 8,5)
+Dato que lo justifica: auditoría del 06/12 (atractivo 8,4 · funcionalidad 7,2 · SEO 6,8). Decisión de Jaume: el banner era demasiado invasivo.
+1. **Banner**: solo aparece tras 30 s de lectura con la pestaña visible o al llegar a la entrevista (#noticias). Se quitan los disparos a 9 s, 16 s, 30 % de scroll e intención de salida. Se mantienen el botón flotante, «Ya estoy registrado» y el no molestar si ya vio Contacto. Vigilar en las rutinas si bajan los contactos del banner.
+2. **Portada**: línea visible «Topcase tecnológica para motocicletas»; bloque «¿Me sirve?» (compatibilidad: la moto pasa al formulario dentro de «mensaje», sin cambiar la base de datos); bloque «Cómo conseguir TUNDRA» (particulares → distribuidores, flotas → demostración y propuesta, tiendas → red); tarjetas enlazan a sus páginas.
+3. **Vocabulario de luces**: «luces blancas de servicio» en todo el sitio; corregido el alt que llamaba ámbar a la luz de servicio.
+4. **SEO**: slug /bau-aluminio-moto/ → /baul-aluminio-moto/ con 301 (`_redirects`); ficha de producto completa (ficha técnica, luces, SOS, energía, montaje, cómo conseguirla); TUNDRA Work ampliado (usos, aportación, proceso de 5 pasos, Service JSON-LD); FAQ de 9 a 14 preguntas; /noticias/ con artículos propios de la entrevista de Motontos, SICUR Madrid 2026 y Adventure Experience Barcelona (Article JSON-LD); sitemap y llms.txt actualizados.
+5. **Subpáginas** con la misma cabecera, pie y estilo azul que la portada (antes enlaces ámbar). Los botones llevan `?perfil=` y la portada preselecciona el perfil del formulario.
+Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaje»), venta por distribuidores y proceso de demostración; medir en Search Console y PageSpeed; las subpáginas aún no envían eventos al medidor.

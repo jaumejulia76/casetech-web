@@ -1,10 +1,11 @@
 # CASETECH
-> CASETECH DYNAMICS S.L. (Sant Feliu de Llobregat, Barcelona). Fabrica TUNDRA, un baúl de aluminio para moto de 56 L con iluminación de seguridad: dos módulos LED traseros (señalización ámbar y antiniebla), luces de cortesía, luz interior, botón SOS y panel solar en la tapa. Mercado: España y Latinoamérica.
+> CASETECH DYNAMICS S.L. (Sant Feliu de Llobregat, Barcelona). Fabrica TUNDRA, una topcase (baúl trasero) de aluminio para moto de 56 L con iluminación de seguridad: dos módulos LED traseros (señalización ámbar y antiniebla), dos luces blancas de servicio, luz interior, pulsador SOS y panel solar en la tapa. En fase de lanzamiento; venta a particulares mediante distribuidores; propuestas a medida para flotas y organismos (TUNDRA Work). Mercado: España y Latinoamérica.
 
 ## Páginas
-- [TUNDRA, inicio](https://www.casetech.es/): presentación del producto y contacto
-- [Baúl de aluminio para moto](https://www.casetech.es/bau-aluminio-moto/): características
-- [TUNDRA Work](https://www.casetech.es/tundra-work/): flotas, empresas, organismos públicos y distribuidores
+- [TUNDRA, inicio](https://www.casetech.es/): presentación, compatibilidad y contacto
+- [Baúl de aluminio para moto TUNDRA](https://www.casetech.es/baul-aluminio-moto/): ficha técnica, montaje, compatibilidad y cómo conseguirla
+- [TUNDRA Work](https://www.casetech.es/tundra-work/): flotas, empresas, organismos públicos y distribuidores; proceso de demostración y propuesta
 - [Preguntas frecuentes](https://www.casetech.es/preguntas-frecuentes/)
+- [Noticias](https://www.casetech.es/noticias/): SICUR Madrid 2026, Adventure Experience Barcelona, entrevista en Motontos
 
 Contacto: info@casetech.es · Instagram @casetechinternational
