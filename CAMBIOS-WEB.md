@@ -41,3 +41,7 @@ Dato que lo justifica: auditoría del 06/12 (atractivo 8,4 · funcionalidad 7,2 
 4. **SEO**: slug /bau-aluminio-moto/ → /baul-aluminio-moto/ con 301 (`_redirects`); ficha de producto completa (ficha técnica, luces, SOS, energía, montaje, cómo conseguirla); TUNDRA Work ampliado (usos, aportación, proceso de 5 pasos, Service JSON-LD); FAQ de 9 a 14 preguntas; /noticias/ con artículos propios de la entrevista de Motontos, SICUR Madrid 2026 y Adventure Experience Barcelona (Article JSON-LD); sitemap y llms.txt actualizados.
 5. **Subpáginas** con la misma cabecera, pie y estilo azul que la portada (antes enlaces ámbar). Los botones llevan `?perfil=` y la portada preselecciona el perfil del formulario.
 Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaje»), venta por distribuidores y proceso de demostración; medir en Search Console y PageSpeed; las subpáginas aún no envían eventos al medidor.
+
+## 2026-12-06 · Asesoramiento premium y fotos de eventos
+- Los bloques «¿Me sirve?» y «Cómo conseguir TUNDRA» pasan a un único bloque «Asesoramiento»: comprobación de compatibilidad a la izquierda y 4 desplegables (validación técnica, particular, programa TUNDRA Work, red de distribución). Petición de Jaume: más apariencia premium y profesional.
+- Fotos de SICUR y Adventure Experience en horizontal (16:10). Antes, el atributo height las forzaba en vertical y las recortaba.

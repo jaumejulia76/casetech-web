@@ -184,34 +184,60 @@
   <div style="margin-top:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><img width="1600" height="900" src="img/maleta-luces.jpg" alt="TUNDRA en carretera con la señalización ámbar encendida" loading="lazy" style="width:100%;max-height:520px;object-fit:cover"></div>
 </div></section>
 
-<!-- COMPATIBILIDAD Y CÓMO CONSEGUIRLA (auditoría 06/12/2026) -->
-<section id="compatibilidad" class="fit"><div class="wrap">
-  <p class="eyebrow">04 — ¿Me sirve?</p>
-  <h2 style="margin-top:16px">¿TUNDRA va en <span class="serif">mi moto?</span></h2>
-  <p class="lede">TUNDRA es una topcase: se monta en la parte trasera de la moto, sobre la parrilla o la placa de anclaje del portaequipajes. La compatibilidad depende de la marca, el modelo y el año de tu moto, así que te la confirmamos caso por caso.</p>
-  <div class="fit-grid">
-    <div class="fit-c"><span>01</span><h3>Dinos tu moto</h3><p>Marca, modelo y año. Si ya llevas parrilla o placa trasera, indícalo.</p></div>
-    <div class="fit-c"><span>02</span><h3>Lo revisamos</h3><p>Comprobamos el anclaje y te decimos qué necesitas para montarla.</p></div>
-    <div class="fit-c"><span>03</span><h3>Te respondemos</h3><p>Por correo, sin compromiso. Y te avisamos cuando esté disponible.</p></div>
+<!-- ASESORAMIENTO: compatibilidad y cómo conseguir TUNDRA -->
+<section id="compatibilidad" class="adv"><div class="wrap adv-in">
+  <div class="adv-l">
+    <p class="eyebrow">04 — Asesoramiento</p>
+    <h2>Elige tu camino. <span class="serif">Nosotros nos ocupamos del resto.</span></h2>
+    <p class="adv-lede">Cada moto y cada servicio son distintos. Por eso acompañamos a cada cliente, particular o profesional, desde la primera consulta.</p>
+    <form id="fit-f" class="adv-check" novalidate aria-label="Comprobación de compatibilidad">
+      <label for="fit-moto">Comprobación de compatibilidad</label>
+      <div class="adv-row">
+        <input id="fit-moto" name="moto" required placeholder="Marca, modelo y año de tu moto" autocomplete="off">
+        <a class="adv-go" href="#contacto" id="fit-go" aria-label="Solicitar comprobación de compatibilidad"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <p>Revisión personalizada por el equipo técnico de CASETECH. Sin compromiso.</p>
+    </form>
   </div>
-  <form id="fit-f" class="fit-f" novalidate aria-label="Consulta de compatibilidad">
-    <input name="moto" required placeholder="Tu moto: marca, modelo y año" autocomplete="off" aria-label="Marca, modelo y año de tu moto">
-    <a class="btn btn-p" href="#contacto" id="fit-go">Comprobar compatibilidad →</a>
-  </form>
-
-  <div class="buy">
-    <div class="buy-h"><p class="eyebrow">05 — Cómo conseguir TUNDRA</p><h2 style="margin-top:16px">Tu camino, <span class="serif">según quién seas.</span></h2></div>
-    <div class="buy-grid">
-      <div class="buy-c"><small>Motorista particular</small><h3>A través de distribuidores</h3><p>TUNDRA está en fase de lanzamiento. La venta a particulares se hará a través de distribuidores y tiendas especializadas. Déjanos tus datos y te diremos dónde conseguirla en cuanto esté disponible.</p><a href="#contacto" data-perfil="Motorista (particular)">Avisadme del lanzamiento →</a></div>
-      <div class="buy-c"><small>Empresas, flotas y organismos</small><h3>Presentación y propuesta</h3><p>Te preparamos una presentación de TUNDRA Work y una propuesta adaptada a tu servicio: unidades, configuración de luces e imagen corporativa.</p><a href="#contacto" data-perfil="Empresa / flota">Solicitar una demostración →</a></div>
-      <div class="buy-c"><small>Tiendas y distribuidores</small><h3>Únete a la red</h3><p>Incorpora TUNDRA a tu catálogo. Te contamos condiciones, formación de producto y material para el punto de venta.</p><a href="#contacto" data-perfil="Distribuidor / tienda">Quiero distribuir TUNDRA →</a></div>
+  <div class="acc" id="acc">
+    <div class="acc-i open">
+      <button class="acc-h" type="button" aria-expanded="true" aria-controls="acc-1" id="acc-h1"><span class="acc-n">01</span><span class="acc-t"><small>Validación técnica</small>¿TUNDRA es compatible con mi moto?</span><span class="acc-x" aria-hidden="true"></span></button>
+      <div class="acc-p" id="acc-1" role="region" aria-labelledby="acc-h1"><div><div class="acc-c">
+        <p>TUNDRA se instala como topcase sobre la parrilla o la placa de anclaje trasera. Como cada moto es distinta, validamos la compatibilidad modelo a modelo.</p>
+        <ul><li>Nos indicas marca, modelo y año de tu moto.</li><li>Nuestro equipo técnico revisa el sistema de anclaje.</li><li>Te confirmamos por escrito qué necesitas para el montaje.</li></ul>
+        <a class="acc-cta" href="#contacto" data-perfil="Motorista (particular)" data-fit="1">Solicitar validación técnica</a>
+      </div></div></div>
+    </div>
+    <div class="acc-i">
+      <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-h2"><span class="acc-n">02</span><span class="acc-t"><small>Motorista particular</small>Disponibilidad y puntos de venta</span><span class="acc-x" aria-hidden="true"></span></button>
+      <div class="acc-p" id="acc-2" role="region" aria-labelledby="acc-h2"><div><div class="acc-c">
+        <p>TUNDRA se encuentra en fase de lanzamiento. La venta a particulares se hará a través de una red seleccionada de distribuidores y tiendas especializadas.</p>
+        <ul><li>Aviso prioritario del lanzamiento.</li><li>Información de los puntos de venta de tu zona.</li><li>Sin compromiso y sin pago anticipado.</li></ul>
+        <a class="acc-cta" href="#contacto" data-perfil="Motorista (particular)">Recibir aviso de lanzamiento</a>
+      </div></div></div>
+    </div>
+    <div class="acc-i">
+      <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc-3" id="acc-h3"><span class="acc-n">03</span><span class="acc-t"><small>Empresas, flotas y organismos públicos</small>Programa TUNDRA Work</span><span class="acc-x" aria-hidden="true"></span></button>
+      <div class="acc-p" id="acc-3" role="region" aria-labelledby="acc-h3"><div><div class="acc-c">
+        <p>Para flotas privadas y administraciones públicas preparamos una propuesta específica: configuración de señalización, imagen corporativa y número de unidades.</p>
+        <ul><li>Presentación técnica, presencial o en remoto.</li><li>Demostración con la unidad montada en moto.</li><li>Propuesta económica y plan de implantación.</li></ul>
+        <div class="acc-btns"><a class="acc-cta" href="#contacto" data-perfil="Empresa / flota">Solicitar una demostración</a><a class="acc-lk" href="/tundra-work/">Conocer TUNDRA Work →</a></div>
+      </div></div></div>
+    </div>
+    <div class="acc-i">
+      <button class="acc-h" type="button" aria-expanded="false" aria-controls="acc-4" id="acc-h4"><span class="acc-n">04</span><span class="acc-t"><small>Tiendas y distribuidores</small>Red de distribución</span><span class="acc-x" aria-hidden="true"></span></button>
+      <div class="acc-p" id="acc-4" role="region" aria-labelledby="acc-h4"><div><div class="acc-c">
+        <p>Buscamos distribuidores y tiendas especializadas que quieran incorporar TUNDRA a su catálogo.</p>
+        <ul><li>Condiciones comerciales para distribuidores.</li><li>Formación de producto para tu equipo.</li><li>Material para el punto de venta.</li></ul>
+        <a class="acc-cta" href="#contacto" data-perfil="Distribuidor / tienda">Solicitar condiciones de distribución</a>
+      </div></div></div>
     </div>
   </div>
 </div></section>
 
 <!-- NOTICIAS -->
 <section id="noticias"><div class="wrap">
-  <p class="eyebrow">06 — Noticias y eventos</p>
+  <p class="eyebrow">05 — Noticias y eventos</p>
   <h2 style="margin-top:16px">En movimiento.</h2>
   <p class="lede" style="margin-top:14px"><a href="/noticias/" style="color:var(--amber2)">Todas las noticias →</a></p>
   <div class="news">
@@ -398,7 +424,13 @@
   /* compatibilidad: lleva la moto al formulario de contacto */
   (function(){var ff=document.getElementById('fit-f'),go=document.getElementById('fit-go'),cm=document.getElementById('cf-moto'),cp=document.querySelector('#cf [name=perfil]'),tx=document.querySelector('#cf [name=mensaje]');
     function pass(e){var m=ff.moto.value.trim();if(m){cm.value=m;if(!cp.value)cp.value='Motorista (particular)';if(!tx.value)tx.value='¿TUNDRA es compatible con mi moto?'}}
-    go.addEventListener('click',pass);ff.addEventListener('submit',function(e){e.preventDefault();pass();location.hash='contacto'})})();
+    go.addEventListener('click',pass);ff.addEventListener('submit',function(e){e.preventDefault();pass();location.hash='contacto'});
+    var vf=document.querySelector('[data-fit]');if(vf)vf.addEventListener('click',pass);
+    /* acordeón: uno abierto cada vez */
+    var acc=document.getElementById('acc');
+    acc.addEventListener('click',function(e){var h=e.target.closest('.acc-h');if(!h)return;var it=h.parentNode,op=!it.classList.contains('open');
+      [].forEach.call(acc.children,function(c){c.classList.remove('open');c.firstElementChild.setAttribute('aria-expanded','false')});
+      if(op){it.classList.add('open');h.setAttribute('aria-expanded','true')}})})();
   handle(document.getElementById('cf'),'cf-ok','[Web] Contacto');
   handle(document.getElementById('po-f'),'po-ok','[Web] Avísame TUNDRA');
 
