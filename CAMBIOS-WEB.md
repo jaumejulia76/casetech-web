@@ -45,3 +45,6 @@ Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaj
 ## 2026-12-06 · Asesoramiento premium y fotos de eventos
 - Los bloques «¿Me sirve?» y «Cómo conseguir TUNDRA» pasan a un único bloque «Asesoramiento»: comprobación de compatibilidad a la izquierda y 4 desplegables (validación técnica, particular, programa TUNDRA Work, red de distribución). Petición de Jaume: más apariencia premium y profesional.
 - Fotos de SICUR y Adventure Experience en horizontal (16:10). Antes, el atributo height las forzaba en vertical y las recortaba.
+
+## 2026-12-06 · Cabecera de TUNDRA Work con imágenes alternas
+- La foto de fondo de SICUR se sustituye por dos imágenes de Jaume (operativo policial nocturno y vigilante de seguridad), que se alternan cada 3 s con fundido. Optimizadas a JPG (280 y 360 KB). Sin rotación si el usuario prefiere menos movimiento.
