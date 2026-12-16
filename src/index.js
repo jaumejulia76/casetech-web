@@ -44,6 +44,25 @@ export default {
         // aviso por correo a info@ (si falla, el dato ya está guardado)
         ctx.waitUntil((async () => {
           try {
+            if (env.RESEND_API_KEY) {
+              const esc = (v) => String(v || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+              const filas = [["Nombre", f.nombre], ["Email", f.email], ["Teléfono", f.telefono], ["Empresa", f.empresa], ["Perfil", f.perfil], ["Unidades", f.unidades], ["Mensaje", f.mensaje], ["Acepta novedades", f.marketing ? "SÍ (consentimiento comercial)" : "NO"], ["Origen", f.origen], ["Página", f.pagina], ["Ciudad", clean(cf.city, 60)]];
+              const rr = await fetch("https://api.resend.com/emails", {
+                method: "POST",
+                headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  from: env.MAIL_FROM || "Casetech Web <onboarding@resend.dev>",
+                  to: [env.MAIL_TO || "info@casetech.es"],
+                  reply_to: f.email,
+                  subject: f.origen + " – " + f.nombre,
+                  html: "<table cellpadding=6 style='font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse'>" + filas.filter((x) => x[1]).map((x) => "<tr><td style='color:#666'>" + x[0] + "</td><td><b>" + esc(x[1]).replace(/\n/g, "<br>") + "</b></td></tr>").join("") + "</table>",
+                }),
+                signal: AbortSignal.timeout(12000),
+              });
+              const rt = await rr.text();
+              if (rr.ok) { await env.DB.prepare("UPDATE forms SET mail_ok=1, mail_info=? WHERE id=?").bind(("resend " + rr.status + " " + rt).slice(0, 300), id).run(); return; }
+              await env.DB.prepare("UPDATE forms SET mail_info=? WHERE id=?").bind(("resend " + rr.status + " " + rt).slice(0, 300), id).run();
+            }
             const r = await fetch("https://formsubmit.co/ajax/info@casetech.es", {
               method: "POST",
               headers: { "Content-Type": "application/json", Accept: "application/json" },

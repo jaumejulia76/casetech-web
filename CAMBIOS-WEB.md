@@ -49,3 +49,9 @@ Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaj
 ## 2026-12-06 · Cabecera de TUNDRA Work con imágenes alternas
 - La foto de fondo de SICUR se sustituye por dos imágenes de Jaume (operativo policial nocturno y vigilante de seguridad), que se alternan cada 3 s con fundido. Optimizadas a JPG (280 y 360 KB). Sin rotación si el usuario prefiere menos movimiento.
 - Arreglo: con la hoja de estilos antigua en caché, las dos imágenes se veían superpuestas. El carrusel lleva ahora su estilo dentro de la página y todas las páginas cargan `styles.css?v=20261206c`, para que el navegador descargue la versión nueva.
+
+## 2026-12-16 · Correcciones de Search Console, sin cinta en portada y Resend en el Worker
+- Fuera la cinta animada de letras pequeñas bajo el vídeo (petición de Jaume: «muy de IA»).
+- Search Console: sitemap sin las páginas legales con noindex; TUNDRA como `Thing` en lugar de `Product` (sin precio ni opiniones). Al lanzar con precio, volver a `Product` con `offers`.
+- `src/index.js`: aviso de formularios por Resend si existe el secreto `RESEND_API_KEY` en el Worker; formsubmit queda de respaldo. Sin la clave, todo funciona igual que antes.
+- Alojamiento: Cloudflare Worker desde el 10/12 (Netlify pausó el sitio por créditos).
