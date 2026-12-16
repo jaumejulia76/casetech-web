@@ -23,6 +23,16 @@ export default {
       } catch (e) { /* nunca romper la web */ }
       return new Response(null, { status: 204 });
     }
+    if (url.pathname === "/api/mail") {
+      if (request.method !== "POST") return new Response(null, { status: 405 });
+      try {
+        const b = await request.json();
+        const id = parseInt(b.id, 10);
+        if (id > 0) await env.DB.prepare("UPDATE forms SET mail_ok=?, mail_info=? WHERE id=? AND mail_ok=0 AND ts>?")
+          .bind(b.ok ? 1 : 0, clean(b.info, 300), id, Date.now() - 3600000).run();
+      } catch (e) {}
+      return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    }
     if (url.pathname === "/api/form") {
       const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
       if (request.method !== "POST") return J({ ok: false }, 405);
@@ -44,7 +54,8 @@ export default {
         // aviso por correo a info@ (si falla, el dato ya está guardado)
         ctx.waitUntil((async () => {
           try {
-            if (env.RESEND_API_KEY) {
+            if (!env.RESEND_API_KEY) return;
+            {
               const esc = (v) => String(v || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
               const filas = [["Nombre", f.nombre], ["Email", f.email], ["Teléfono", f.telefono], ["Empresa", f.empresa], ["Perfil", f.perfil], ["Unidades", f.unidades], ["Mensaje", f.mensaje], ["Acepta novedades", f.marketing ? "SÍ (consentimiento comercial)" : "NO"], ["Origen", f.origen], ["Página", f.pagina], ["Ciudad", clean(cf.city, 60)]];
               const rr = await fetch("https://api.resend.com/emails", {
@@ -63,25 +74,10 @@ export default {
               if (rr.ok) { await env.DB.prepare("UPDATE forms SET mail_ok=1, mail_info=? WHERE id=?").bind(("resend " + rr.status + " " + rt).slice(0, 300), id).run(); return; }
               await env.DB.prepare("UPDATE forms SET mail_info=? WHERE id=?").bind(("resend " + rr.status + " " + rt).slice(0, 300), id).run();
             }
-            const r = await fetch("https://formsubmit.co/ajax/info@casetech.es", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({
-                nombre: f.nombre, email: f.email, telefono: f.telefono || "", empresa: f.empresa || "", perfil: f.perfil || "",
-                unidades: f.unidades || "", mensaje: f.mensaje || "",
-                acepta_novedades: f.marketing ? "SÍ (consentimiento comercial)" : "NO",
-                origen: f.origen, pagina: f.pagina,
-                _subject: f.origen + " – " + f.nombre, _replyto: f.email, _template: "table", _captcha: "false",
-              }),
-              signal: AbortSignal.timeout(12000),
-            });
-            const tx = await r.text();
-            let j = {}; try { j = JSON.parse(tx); } catch (e) {}
-            const good = r.ok && String(j.success) === "true";
-            await env.DB.prepare("UPDATE forms SET mail_ok=?, mail_info=? WHERE id=?").bind(good ? 1 : 0, (r.status + " " + tx).slice(0, 300), id).run();
+            // sin clave de Resend, el aviso lo envía el navegador del visitante a FormSubmit (ver /api/mail)
           } catch (e) { try { await env.DB.prepare("UPDATE forms SET mail_info=? WHERE id=?").bind("error: " + String(e).slice(0, 200), id).run(); } catch (x) {} }
         })());
-        return J({ ok: true });
+        return J({ ok: true, id, mail: env.RESEND_API_KEY ? "server" : "browser" });
       } catch (e) { return J({ ok: false }, 500); }
     }
     return env.ASSETS.fetch(request);

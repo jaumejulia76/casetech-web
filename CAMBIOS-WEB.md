@@ -55,3 +55,8 @@ Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaj
 - Search Console: sitemap sin las páginas legales con noindex; TUNDRA como `Thing` en lugar de `Product` (sin precio ni opiniones). Al lanzar con precio, volver a `Product` con `offers`.
 - `src/index.js`: aviso de formularios por Resend si existe el secreto `RESEND_API_KEY` en el Worker; formsubmit queda de respaldo. Sin la clave, todo funciona igual que antes.
 - Alojamiento: Cloudflare Worker desde el 10/12 (Netlify pausó el sitio por créditos).
+
+## 2026-12-16 · Avisos de formularios: vuelve el envío desde el navegador
+- Hasta el 3/12 el navegador del visitante enviaba el aviso a FormSubmit (info@casetech.es) y funcionaba. El 3/12 pasó a enviarlo el servidor, y FormSubmit lo bloquea (429 en Cloudflare, 403 en Netlify): ningún contacto desde entonces recibió aviso.
+- Ahora: `/api/form` guarda en D1 y devuelve el id; el navegador envía el aviso a FormSubmit y comunica el resultado a `/api/mail`, que actualiza `mail_ok`/`mail_info`.
+- Si algún día se guarda el secreto `RESEND_API_KEY` en el Worker, el servidor envía por Resend y el navegador ya no usa FormSubmit (opcional, no hace falta).

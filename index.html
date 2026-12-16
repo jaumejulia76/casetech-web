@@ -380,7 +380,17 @@
     t.onerror=function(){};t.src='img/maleta-apagada.webp';
   })();
 
-  /* formularios: se guardan en nuestro servidor (/api/form) y desde allí se avisa a info@ */
+  /* formularios: se guardan en nuestro servidor (/api/form) y el aviso a info@ lo envía el navegador del visitante
+     a FormSubmit, como antes del 3/12/2026 (desde el servidor FormSubmit responde 429). */
+  function avisar(d,id){
+    var fs={nombre:d.nombre,email:d.email,telefono:d.telefono||'',empresa:d.empresa||'',perfil:d.perfil||'',unidades:d.unidades||'',mensaje:d.mensaje||'',
+      acepta_novedades:d.marketing?'SÍ (consentimiento comercial)':'NO',origen:d.origen,pagina:d.pagina,
+      _subject:d.origen+' – '+d.nombre,_replyto:d.email,_template:'table',_captcha:'false'};
+    var fin=function(ok,info){if(id)try{fetch('/api/mail',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,ok:ok?1:0,info:String(info).slice(0,250)})})}catch(e){}};
+    fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fs)})
+      .then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}fin(r.ok&&String(j.success)==='true','navegador '+r.status+' '+t)})})
+      .catch(function(e){fin(false,'navegador error '+e)});
+  }
   function handle(form,ok,subject){
     var isBanner=form.id==='po-f';
     form.addEventListener('submit',function(e){
@@ -395,6 +405,7 @@
       fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:ac?ac.signal:undefined})
         .then(function(r){if(!r.ok)throw 0;return r.json()})
         .then(function(j){if(!j||!j.ok)throw 0;
+          if(j.mail!=='server')avisar(d,j.id);
           clearTimeout(tm);ls('ct-done','1');form.reset();
           [].forEach.call(form.children,function(c){if(c!==box)c.style.display='none'});
           box.textContent='¡Gracias por darnos tu contacto! Nos pondremos en contacto contigo en breve.';
