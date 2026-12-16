@@ -343,3 +343,13 @@ footer a:hover{color:var(--fg)}
 .sp-sl .bg{opacity:0;transition:opacity 1.2s ease}
 .sp-sl .bg.on{opacity:.62}
 .sp-hero:has(.sp-sl)::after{background:linear-gradient(90deg,var(--bg) 8%,#0a0c0fcc 40%,#0a0c0f33 75%,#0a0c0f22),linear-gradient(0deg,var(--bg) 0%,#0a0c0f00 35%)}
+
+/* 16/12/2026: sin rótulos tipo «consola» (Jaume: aspecto de IA). Textos informativos en letra normal. */
+.simx-top{justify-content:flex-end;padding:6px 16px 16px}
+.acc-h{grid-template-columns:1fr 28px}
+.acc-c{padding-left:24px}
+@media(max-width:960px){.acc-h{grid-template-columns:1fr 28px}.acc-c{padding-left:14px}}
+.adv-check label{font:600 15px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+.news small,.cards-n small{font:500 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--amber2)}
+.news .tag{font-family:Inter,system-ui,sans-serif;font-size:12px;letter-spacing:.02em;text-transform:none}
+.steps li::before{font-family:Inter,system-ui,sans-serif;letter-spacing:0}

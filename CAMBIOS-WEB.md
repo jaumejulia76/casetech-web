@@ -63,3 +63,8 @@ Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaj
 
 ## 2026-12-16 · Fuera los títulos pequeños en azul (eyebrows)
 - Quitados los rótulos «01 — El origen», «02 — Visibilidad», etc., y los demás rótulos pequeños en mayúsculas, en todas las páginas. Petición de Jaume: no aportan SEO (eran párrafos, no títulos) y dan aspecto de web hecha por IA. Los H1/H2 no cambian.
+
+## 2026-12-16 · Fuera los rótulos tipo «consola»
+- Simulador: quitado «SIMULADOR»; «TUNDRA · 56 L» a la derecha y un poco más arriba.
+- Asesoramiento: sin números 01-04 ni rótulos pequeños; títulos claros («Motoristas particulares», «Empresas, flotas y organismos públicos», «Tiendas y distribuidores»).
+- Tarjetas de profesionales sin 01-03; quitado «Desliza» del vídeo; etiquetas de noticias y de la comprobación de compatibilidad en letra normal.
