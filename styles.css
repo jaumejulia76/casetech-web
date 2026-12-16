@@ -353,3 +353,6 @@ footer a:hover{color:var(--fg)}
 .news small,.cards-n small{font:500 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--amber2)}
 .news .tag{font-family:Inter,system-ui,sans-serif;font-size:12px;letter-spacing:.02em;text-transform:none}
 .steps li::before{font-family:Inter,system-ui,sans-serif;letter-spacing:0}
+
+/* enlace directo al simulador (casetech.es/#simulador o /#luces): que no lo tape la cabecera */
+#luces{scroll-margin-top:92px}

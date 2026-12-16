@@ -71,3 +71,6 @@ Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaj
 
 ## 2026-12-16 · Banner sin la etiqueta «Firma lumínica»
 - Quitada la etiqueta azul pequeña «Firma lumínica» bajo la imagen del baúl en el banner de captación.
+
+## 2026-12-17 · Enlace directo al simulador
+- `https://www.casetech.es/#simulador` (y `/#luces`) abre la web justo en el simulador, sin que lo tape la cabecera. Para redes sociales.

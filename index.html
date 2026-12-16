@@ -365,7 +365,7 @@
     btns.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setMode(b.dataset.k)});
     setMode('Todo');
     // Activa el simulador solo si existe la foto de la maleta apagada
-    var t=new Image();t.onload=function(){document.getElementById('luces').hidden=false;document.getElementById('legacy').hidden=true};
+    var t=new Image();t.onload=function(){var L=document.getElementById('luces');L.hidden=false;document.getElementById('legacy').hidden=true;if(location.hash==='#luces'||location.hash==='#simulador'){var go=function(){L.scrollIntoView({block:'start'})};go();setTimeout(go,600);setTimeout(go,1500)}};
     t.onerror=function(){};t.src='img/maleta-apagada.webp';
   })();
 
