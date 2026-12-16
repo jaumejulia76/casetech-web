@@ -68,3 +68,6 @@ Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaj
 - Simulador: quitado «SIMULADOR»; «TUNDRA · 56 L» a la derecha y un poco más arriba.
 - Asesoramiento: sin números 01-04 ni rótulos pequeños; títulos claros («Motoristas particulares», «Empresas, flotas y organismos públicos», «Tiendas y distribuidores»).
 - Tarjetas de profesionales sin 01-03; quitado «Desliza» del vídeo; etiquetas de noticias y de la comprobación de compatibilidad en letra normal.
+
+## 2026-12-16 · Banner sin la etiqueta «Firma lumínica»
+- Quitada la etiqueta azul pequeña «Firma lumínica» bajo la imagen del baúl en el banner de captación.
