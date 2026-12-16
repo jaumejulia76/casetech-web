@@ -60,3 +60,6 @@ Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaj
 - Hasta el 3/12 el navegador del visitante enviaba el aviso a FormSubmit (info@casetech.es) y funcionaba. El 3/12 pasó a enviarlo el servidor, y FormSubmit lo bloquea (429 en Cloudflare, 403 en Netlify): ningún contacto desde entonces recibió aviso.
 - Ahora: `/api/form` guarda en D1 y devuelve el id; el navegador envía el aviso a FormSubmit y comunica el resultado a `/api/mail`, que actualiza `mail_ok`/`mail_info`.
 - Si algún día se guarda el secreto `RESEND_API_KEY` en el Worker, el servidor envía por Resend y el navegador ya no usa FormSubmit (opcional, no hace falta).
+
+## 2026-12-16 · Fuera los títulos pequeños en azul (eyebrows)
+- Quitados los rótulos «01 — El origen», «02 — Visibilidad», etc., y los demás rótulos pequeños en mayúsculas, en todas las páginas. Petición de Jaume: no aportan SEO (eran párrafos, no títulos) y dan aspecto de web hecha por IA. Los H1/H2 no cambian.
