@@ -298,6 +298,7 @@
   // Cuando exista un destino para los formularios (oficina virtual / CRM / Zapier), pon aquí su URL.
   var FORM_ENDPOINT = "https://formsubmit.co/ajax/info@casetech.es";
   var MAIL = "info@casetech.es";
+  var FS_ID = "654f47b1805fc454dd45027437b7ebe2"; /* alias de FormSubmit para info@casetech.es (no expone el correo) */
 
   var ls=function(k,v,s){try{var st=s?sessionStorage:localStorage;if(v===undefined)return st.getItem(k);st.setItem(k,v)}catch(e){return null}};
 
@@ -376,7 +377,8 @@
       acepta_novedades:d.marketing?'SÍ (consentimiento comercial)':'NO',origen:d.origen,pagina:d.pagina,
       _subject:d.origen+' – '+d.nombre,_replyto:d.email,_template:'table',_captcha:'false'};
     var fin=function(ok,info){if(id)try{fetch('/api/mail',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,ok:ok?1:0,info:String(info).slice(0,250)})})}catch(e){}};
-    fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fs)})
+    fin(false,'navegador: enviando a FormSubmit');
+    fetch('https://formsubmit.co/ajax/'+FS_ID,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fs)})
       .then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}fin(r.ok&&String(j.success)==='true','navegador '+r.status+' '+t)})})
       .catch(function(e){fin(false,'navegador error '+e)});
   }

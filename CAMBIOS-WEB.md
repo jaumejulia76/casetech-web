@@ -74,3 +74,7 @@ Pendiente: validar con Jaume los textos de montaje («parrilla o placa de anclaj
 
 ## 2026-12-17 · Enlace directo al simulador
 - `https://www.casetech.es/#simulador` (y `/#luces`) abre la web justo en el simulador, sin que lo tape la cabecera. Para redes sociales.
+
+## 2026-12-24 · FormSubmit activado con alias
+- El 24/12 FormSubmit pidió activar el formulario de https://casetech.es/ (correo a info@). La web usa ahora el alias de FormSubmit en lugar de la dirección, para no exponer el correo en el código.
+- El navegador anota en D1 «enviando a FormSubmit» nada más mandar el aviso, aunque el visitante cierre la página antes de la respuesta.
